@@ -1,6 +1,6 @@
-# Bhatia Print Shop | Smart Calculator (CLI)
+# JBSI Prints | Smart Print Calculator (CLI)
 
-Terminal cost estimator matching Bhatia Print Shop rates (`Normal`: Rs.4 B&W / Rs.7 Color; `Assignment`: Rs.3 B&W / Rs.5 Color; Spiral Binding Rs.25, free over 50 pages).
+Terminal cost estimator matching JBSI Prints rates (`Normal`: Rs.4 B&W / Rs.7 Color; `Assignment`: Rs.3 B&W / Rs.5 Color; Spiral Binding Rs.25, free over 50 pages).
 
 ## Usage
 ```bash

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bhatia Print Shop Cost Calculator CLI."""
+"""JBSI Prints Cost Calculator CLI."""
 
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ def calculate_quote(
     copies: int = 1,
     binding: bool = False,
 ) -> dict[str, object]:
-    """Calculate itemized printing quote matching the Bhatia Print Shop pricing rules."""
+    """Calculate itemized printing quote matching the JBSI Prints pricing rules."""
     if total_pages < 1:
         raise ValueError("Total pages must be at least 1.")
     if copies < 1:
@@ -97,7 +97,7 @@ def print_receipt(q: dict[str, object]) -> None:
         "FREE (>50 pages)" if q["binding"] and q["binding_cost"] == 0
         else (f"Rs.{q['binding_cost']}" if q["binding"] else "None")
     )
-    print("\n=== BHATIA PRINT SHOP QUOTE ===")
+    print("\n=== JBSI PRINTS QUOTE ===")
     print(f"Customer       : {q['name']}")
     print(f"Category       : {q['category_label']}")
     print(f"Print Sides    : {q['sides']}")
@@ -107,12 +107,12 @@ def print_receipt(q: dict[str, object]) -> None:
     print(f"Copies         : {q['copies']}")
     print("-" * 32)
     print(f"FINAL TOTAL    : Rs.{q['grand_total']}")
-    upi_link = f"upi://pay?pa={UPI_ID}&pn={quote('Bhatia Print Shop')}&am={q['grand_total']}&cu=INR"
+    upi_link = f"upi://pay?pa={UPI_ID}&pn={quote('JBSI Prints')}&am={q['grand_total']}&cu=INR"
     print(f"UPI Payment    : {upi_link}")
 
 
 def prompt_interactive() -> argparse.Namespace:
-    print("Bhatia Print Shop Smart Calculator (CLI)")
+    print("JBSI Prints Smart Calculator (CLI)")
     name = input("Customer Name: ").strip() or "Customer"
     category = input("Category [normal/assignment] (normal): ").strip().lower() or "normal"
     total_pages = int(input("Total Pages: ").strip())
@@ -134,7 +134,7 @@ def prompt_interactive() -> argparse.Namespace:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Bhatia Print Shop cost estimator CLI")
+    parser = argparse.ArgumentParser(description="JBSI Prints cost estimator CLI")
     parser.add_argument("--name", help="Customer name")
     parser.add_argument("--category", choices=["normal", "assignment"], default="normal", help="Document rate tier")
     parser.add_argument("--pages", type=int, help="Total page count")
